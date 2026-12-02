@@ -105,12 +105,37 @@ details p{color:var(--mute);margin:12px 0 0}
 .foot{margin-top:56px;color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:24px}
 @media(max-width:860px){.nav nav{display:none}.sub,.demo,.ship{grid-template-columns:1fr}.pane+.pane{border-left:0;border-top:1px solid var(--line)}.stats{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr;gap:14px}.skills{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}section{padding:72px 0}.hero{padding-top:56px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#bar{position:fixed;top:0;left:0;height:3px;background:var(--sig);width:0;z-index:60}
+.acts{display:flex;gap:10px;align-items:center}.btn.ic{width:42px;height:42px;padding:0;justify-content:center}.burger{display:none}
+.nav nav a.on{color:var(--ink);text-decoration:underline;text-decoration-color:var(--sig);text-underline-offset:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px}.chips+.rows{margin-top:24px}
+.chip[aria-pressed="true"]{background:var(--sig);border-color:var(--sig);color:var(--sig-ink)}
+.row[hidden]{display:none}
+dialog{padding:0;border:1px solid var(--line);border-radius:24px;background:var(--card);color:var(--ink);width:min(660px,calc(100% - 28px));max-height:calc(100% - 28px);overflow:auto}
+dialog::backdrop{background:rgba(3,8,16,.7);backdrop-filter:blur(4px)}
+body:has(dialog[open]){overflow:hidden}
+#f{padding:28px}.dh{display:flex;justify-content:space-between;align-items:center;gap:12px}.dh h3{font-size:34px}
+.x{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:22px;cursor:pointer}
+.qa{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.fld{display:grid;gap:6px;font-size:14px;color:var(--mute);margin-bottom:14px}.g2 .fld{margin:0}
+.fld input,.fld select,.fld textarea{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.fld textarea{min-height:120px;resize:vertical}
+.fa{display:flex;flex-wrap:wrap;gap:10px}#fs{min-height:1.6em;margin:14px 0 0;font-size:15px;color:var(--sig)}#fs.bad{color:var(--amb)}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:.3s;z-index:100;max-width:calc(100% - 32px);text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#up{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:48px;height:48px;padding:0;justify-content:center;background:var(--card);opacity:0;pointer-events:none;z-index:35}
+#up.on{opacity:1;pointer-events:auto}
+@media(max-width:860px){.burger{display:inline-flex}.nav.open nav{display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:18px;padding:20px 24px;background:var(--bg);border-bottom:1px solid var(--line)}.g2{grid-template-columns:1fr}#f{padding:22px}}
+#fs{margin-top:14px}#fs a{color:inherit}#ok h3{margin-bottom:0}
 </style>
 </head>
 <body>
+<div id="bar"></div>
 <header class="nav"><div class="wrap"><a class="logo" href="#top"><i></i>Helly Trivedi</a>
-<nav aria-label="Primary"><a href="#demo">Live demo</a><a href="#work">Work</a><a href="#skills">Expertise</a><a href="#products">Products</a><a href="#faq">FAQ</a></nav>
-<a class="btn sm pri" href="#contact">Hire me</a></div></header>
+<nav id="nv" aria-label="Primary"><a href="#demo">Live demo</a><a href="#work">Work</a><a href="#skills">Expertise</a><a href="#products">Products</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+<div class="acts"><button class="btn sm ic" id="th" aria-label="Switch light or dark theme">◐</button><button class="btn sm pri" data-hire="hire">Hire me</button><button class="btn sm ic burger" id="bg" aria-label="Open menu" aria-expanded="false" aria-controls="nv">☰</button></div></div></header>
 
 <main id="top">
 <div class="hero"><div class="wrap">
@@ -130,7 +155,7 @@ details p{color:var(--mute);margin:12px 0 0}
 <p class="intro">This is the core of my work: apps that save data locally and sync when the network returns. Go offline, add readings, then reconnect.</p>
 <div class="demo">
 <div class="pane"><h3>Mobile app · SQLite <span class="pill" id="net">Online</span></h3>
-<div class="ctrls"><button class="btn sm pri" id="add">Add solar reading</button><button class="btn sm" id="tog">Go offline</button></div>
+<div class="ctrls"><button class="btn sm pri" id="add">Add solar reading</button><button class="btn sm" id="tog">Go offline</button><button class="btn sm" id="rst">Reset</button></div>
 <ul class="list" id="local" aria-live="polite"></ul><p class="empty" id="e1">No readings yet. Add one.</p></div>
 <div class="pane"><h3>Server · synced <span class="pill" id="cnt">0 records</span></h3>
 <div class="ctrls"><span class="empty" id="msg">Online: readings sync instantly.</span></div>
@@ -141,6 +166,7 @@ details p{color:var(--mute);margin:12px 0 0}
 <section id="work"><div class="wrap">
 <p class="kicker">Selected work</p>
 <h2>Products that connect people, devices and data.</h2>
+<div class="chips" id="chips" role="group" aria-label="Filter projects by industry"></div>
 <div class="rows">
 <article class="row"><span class="n">Solar · IoT</span><h3>PM-SuryaGhar</h3><div><p>A connected solar ecosystem linking users, vendors, servers and monitoring hardware for a government digital platform.</p><ul><li>React Native with role-based modules</li><li>QR-based IMEI device identification</li><li>Wi-Fi data logger communication and MQTT</li><li>Offline SQLite storage and data synchronization</li></ul></div></article>
 <article class="row"><span class="n">Agriculture</span><h3>PM-KUSUM</h3><div><p>Mobile workflows for solar agriculture operations, with API-driven features, Android compatibility and reliability improvements.</p><div class="tags"><span>React Native</span><span>REST APIs</span><span>Android</span></div></div></article>
@@ -197,32 +223,95 @@ details p{color:var(--mute);margin:12px 0 0}
 <footer class="contact" id="contact"><div class="wrap">
 <p class="kicker">Contact</p>
 <h2>Let’s build something meaningful.</h2>
-<div class="cta"><a class="btn pri" href="mailto:[Email Address]">Email Helly</a><a class="btn" href="https://www.devsankalpsolutions.com/" target="_blank" rel="noopener">Dev Sankalp Solutions</a></div>
-<div class="links"><a href="https://www.devsankalpsolutions.com/" target="_blank" rel="noopener">Website</a><a href="https://chromewebstore.google.com/detail/fgghaflmifkenincnimkjaialchnfded" target="_blank" rel="noopener">Chrome extension</a><a href="https://2504693798645.gumroad.com" target="_blank" rel="noopener">Gumroad</a><a href="https://www.producthunt.com/products/whytab-intent-based-tab-manager/launches/whytab-intent-based-tab-manager?utm_source=other&amp;utm_medium=social" target="_blank" rel="noopener">Product Hunt</a><a href="#top">LinkedIn</a><a href="#top">GitHub</a></div>
+<div class="cta"><button class="btn pri" data-hire="email">Email Helly</button><a class="btn" href="https://www.devsankalpsolutions.com/" target="_blank" rel="noopener">Dev Sankalp Solutions</a></div>
+<div class="links"><a href="https://www.devsankalpsolutions.com/" target="_blank" rel="noopener">Website</a><a href="https://chromewebstore.google.com/detail/fgghaflmifkenincnimkjaialchnfded" target="_blank" rel="noopener">Chrome extension</a><a href="https://2504693798645.gumroad.com" target="_blank" rel="noopener">Gumroad</a><a href="https://www.producthunt.com/products/whytab-intent-based-tab-manager/launches/whytab-intent-based-tab-manager?utm_source=other&amp;utm_medium=social" target="_blank" rel="noopener">Product Hunt</a><a id="lnk" href="#top" hidden>LinkedIn</a><a id="gh" href="#top" hidden>GitHub</a></div>
 <p class="foot">© 2026 Helly Trivedi · Senior Software Architect · Managing Director, Dev Sankalp Solutions</p>
 </div></footer>
 
+<dialog id="dlg" aria-labelledby="dt"><form id="f" novalidate>
+<div class="dh"><h3 id="dt">Hire Helly</h3><button type="button" class="x" id="cl" aria-label="Close">×</button></div>
+<p class="empty" id="ds"></p>
+<div id="fb">
+<div class="g2"><label class="fld">Your name<input name="nm" autocomplete="name" required></label><label class="fld">Your email<input name="em" type="email" autocomplete="email" required></label></div>
+<label class="fld">I want to<select name="ty"><option>Hire you for a project</option><option>Discuss a full-time or contract role</option><option>Ask a question</option><option>Collaborate</option></select></label>
+<label class="fld">Message<textarea name="ms" placeholder="What are you building, and where do you need help?" required></textarea></label>
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+<button class="btn pri" type="submit" id="sb">Send message</button>
+</div>
+<div id="ok" hidden><h3 style="font-size:28px;margin-top:8px">Message sent</h3><p class="empty" style="margin:12px 0 22px;font-size:17px">Thank you, <b id="okn"></b>. I will reply to <b id="oke"></b> soon.</p><button type="button" class="btn" id="ok2">Close</button></div>
+<p id="fs" role="status"></p></form></dialog>
 <script>
 (function(){
-var online=true,id=0,local=[],remote=[];
-var $=function(i){return document.getElementById(i)};
-function draw(){
-var l=$('local'),r=$('remote');l.innerHTML='';r.innerHTML='';
-local.slice(-5).forEach(function(x){var li=document.createElement('li');li.className=x.s?'s':'q';li.textContent='Reading #'+x.id;var b=document.createElement('span');b.textContent=x.s?'synced':'queued';li.appendChild(b);l.appendChild(li)});
-remote.slice(-5).forEach(function(x){var li=document.createElement('li');li.className='s';li.textContent='Reading #'+x;var b=document.createElement('span');b.textContent='saved';li.appendChild(b);r.appendChild(li)});
-$('e1').style.display=local.length?'none':'block';
-$('cnt').textContent=remote.length+' records';
+/* ====== CONFIG ====== */
+var C={to:"hpt280697@gmail.com",linkedin:"",github:"https://github.com/DevPro-154"};
+/* ==================== */
+var $=function(i){return document.getElementById(i)},Q=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var root=document.documentElement;
+
+/* ---- offline-first demo ---- */
+var online=true,id=0,ep=0,local=[],remote=[];
+function item(ul,cls,x,tag){var li=document.createElement('li');li.className=cls;li.textContent='Reading #'+x.id+' · '+x.v+' kW';var b=document.createElement('span');b.textContent=tag;li.appendChild(b);ul.appendChild(li)}
+function draw(){var l=$('local'),r=$('remote');l.innerHTML='';r.innerHTML='';
+local.slice(-5).forEach(function(x){item(l,x.s?'s':'q',x,x.s?'synced':'queued')});
+remote.slice(-5).forEach(function(x){item(r,'s',x,'saved')});
+$('e1').style.display=local.length?'none':'block';$('cnt').textContent=remote.length+' records';
 var q=local.filter(function(x){return !x.s}).length;
-$('msg').textContent=online?'Online: readings sync instantly.':'Offline: '+q+' queued safely in SQLite.';
-}
-function flush(){var q=local.filter(function(x){return !x.s});q.forEach(function(x,i){setTimeout(function(){if(!online)return;x.s=true;remote.push(x.id);draw()},i*450)})}
-$('add').onclick=function(){var x={id:++id,s:false};local.push(x);if(online){x.s=true;remote.push(x.id)}draw()};
-$('tog').onclick=function(){online=!online;var n=$('net');n.textContent=online?'Online':'Offline';n.className='pill'+(online?'':' off');this.textContent=online?'Go offline':'Reconnect';draw();if(online)flush()};
+$('msg').textContent=online?'Online: readings sync instantly.':'Offline: '+q+' queued safely in SQLite.'}
+function net(){var n=$('net');n.textContent=online?'Online':'Offline';n.className='pill'+(online?'':' off');$('tog').textContent=online?'Go offline':'Reconnect'}
+function flush(){var my=ep;local.filter(function(x){return !x.s}).forEach(function(x,i){setTimeout(function(){if(!online||x.s||my!==ep)return;x.s=true;remote.push(x);draw()},i*450)})}
+$('add').onclick=function(){var x={id:++id,s:false,v:(2+Math.random()*3).toFixed(1)};local.push(x);if(online){x.s=true;remote.push(x)}draw()};
+$('tog').onclick=function(){online=!online;net();draw();if(online)flush()};
+$('rst').onclick=function(){ep++;id=0;local=[];remote=[];online=true;net();draw()};
 draw();
-var els=document.querySelectorAll('[data-n]');
+
+/* ---- animated stats ---- */
+var els=Q('[data-n]');
 function run(e){var t=+e.dataset.n,s=e.dataset.s,i=0,iv=setInterval(function(){i++;e.textContent=Math.round(t*i/24)+s;if(i>=24)clearInterval(iv)},40)}
 if('IntersectionObserver' in window){var o=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){run(x.target);o.unobserve(x.target)}})});els.forEach(function(e){o.observe(e)})}else{els.forEach(function(e){e.textContent=e.dataset.n+e.dataset.s})}
+
+/* ---- theme, menu, progress, active link ---- */
+try{var sv=localStorage.getItem('th');if(sv)root.dataset.theme=sv}catch(e){}
+$('th').onclick=function(){var cur=root.dataset.theme||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var d=cur==='dark'?'light':'dark';root.dataset.theme=d;try{localStorage.setItem('th',d)}catch(e){}};
+var nav=document.querySelector('.nav');
+$('bg').onclick=function(){var op=nav.classList.toggle('open');this.setAttribute('aria-expanded',op)};
+Q('#nv a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');$('bg').setAttribute('aria-expanded','false')})});
+function sc(){var m=root.scrollHeight-root.clientHeight;$('bar').style.width=(m>0?root.scrollTop/m*100:0)+'%'}
+addEventListener('scroll',sc,{passive:true});sc();
+if('IntersectionObserver' in window){var so=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting)Q('#nv a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+x.target.id)})})},{rootMargin:'-40% 0px -55% 0px'});Q('main section').forEach(function(x){so.observe(x)})}
+
+/* ---- work filter ---- */
+var rows=Q('.row'),cats=['All'];
+rows.forEach(function(r){var c=Q('.n',r)[0].textContent.split('·')[0].trim();r.dataset.cat=c;if(cats.indexOf(c)<0)cats.push(c)});
+cats.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.className='btn sm chip';b.textContent=c;b.setAttribute('aria-pressed',i===0);b.onclick=function(){Q('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===b)});rows.forEach(function(r){r.hidden=c!=='All'&&r.dataset.cat!==c})};$('chips').appendChild(b)});
+
+/* ---- contact dialog: sends the message to your inbox ---- */
+var dlg=$('dlg'),f=$('f'),fs=$('fs'),E=f.elements,sb=$('sb');
+function val(n){return E[n].value.trim()}
+function say(m,bad){fs.textContent=m;fs.className=bad?'bad':''}
+function err(m,n){say(m,1);E[n].focus()}
+function openDlg(mode){f.reset();$('fb').hidden=false;$('ok').hidden=true;say('');sb.disabled=false;sb.textContent='Send message';
+var em=mode==='email';$('dt').textContent=em?'Email Helly':'Hire Helly';
+$('ds').textContent=em?'Ask a question or say hello. Your message goes straight to my inbox.':'Tell me about your project. Your message goes straight to my inbox.';
+E.ty.value=em?'Ask a question':'Hire you for a project';
+if(nav.classList.contains('open'))nav.classList.remove('open');
+dlg.showModal()}
+document.addEventListener('click',function(e){var h=e.target.closest('[data-hire]');if(h)openDlg(h.dataset.hire)});
+$('cl').onclick=$('ok2').onclick=function(){dlg.close()};
+dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+f.addEventListener('input',function(){say('')});
+f.onsubmit=function(e){e.preventDefault();
+if(val('nm').length<2)return err('Enter your name.','nm');
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('em')))return err('Enter a valid email so I can reply.','em');
+if(val('ms').length<10)return err('Write a short message (at least 10 characters).','ms');
+sb.disabled=true;sb.textContent='Sending…';say('');
+fetch('https://formsubmit.co/ajax/'+C.to,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+body:JSON.stringify({name:val('nm'),email:val('em'),interest:val('ty'),message:val('ms'),_subject:'Portfolio: '+val('ty')+' from '+val('nm'),_template:'table',_captcha:'false',_honey:val('_honey')})})
+.then(function(r){return r.json().then(function(d){if(!r.ok||String(d.success)!=='true')throw (d.message||('Server replied '+r.status));return d}).catch(function(x){throw x instanceof Error||typeof x!=='string'?(location.protocol==='file:'?'Sending does not work when the page is opened from your computer. Open the live website instead.':'Network blocked the request.'):x})})
+.then(function(){$('fb').hidden=true;$('ok').hidden=false;$('okn').textContent=val('nm')||'there';$('oke').textContent=val('em')})
+.catch(function(why){sb.disabled=false;sb.textContent='Send message';fs.className='bad';fs.textContent='Could not send: '+why+' ';var l=document.createElement('a');l.href='mailto:'+C.to+'?subject='+encodeURIComponent('Portfolio: '+val('ty')+' from '+val('nm'))+'&body='+encodeURIComponent(val('ms')+'\n\n'+val('nm')+' ('+val('em')+')');l.textContent='Email me instead';fs.appendChild(l)})};
+[['lnk',C.linkedin],['gh',C.github]].forEach(function(p){if(p[1]){var a=$(p[0]);a.href=p[1];a.target='_blank';a.rel='noopener';a.hidden=false}});
 })();
+
 </script>
 </body>
 </html>
