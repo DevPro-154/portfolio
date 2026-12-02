@@ -129,12 +129,17 @@ body:has(dialog[open]){overflow:hidden}
 #up.on{opacity:1;pointer-events:auto}
 @media(max-width:860px){.burger{display:inline-flex}.nav.open nav{display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:18px;padding:20px 24px;background:var(--bg);border-bottom:1px solid var(--line)}.g2{grid-template-columns:1fr}#f{padding:22px}}
 #fs{margin-top:14px}#fs a{color:inherit}#ok h3{margin-bottom:0}
+.calc .big{font:800 clamp(40px,6vw,68px)/1.05 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;color:var(--sig);margin:6px 0 10px}
+.calc input[type=range]{width:100%;accent-color:var(--sig);height:30px}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}.kp div{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}.kp b{display:block;font:800 22px "Bricolage Grotesque",sans-serif}.kp span{color:var(--mute);font-size:14px}
+.tl{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--line)}.tl i{display:block;background:var(--amb);transition:width .5s}.tl i+i{background:var(--sig);flex:1}
+.as{margin-top:22px;font-size:14px;color:var(--mute)}.as summary{color:var(--ink)}.calc .cta{margin-top:18px}
 </style>
 </head>
 <body>
 <div id="bar"></div>
 <header class="nav"><div class="wrap"><a class="logo" href="#top"><i></i>Helly Trivedi</a>
-<nav id="nv" aria-label="Primary"><a href="#demo">Live demo</a><a href="#work">Work</a><a href="#skills">Expertise</a><a href="#products">Products</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+<nav id="nv" aria-label="Primary"><a href="#demo">Solar savings</a><a href="#work">Work</a><a href="#skills">Expertise</a><a href="#products">Products</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
 <div class="acts"><button class="btn sm ic" id="th" aria-label="Switch light or dark theme">◐</button><button class="btn sm pri" data-hire="hire">Hire me</button><button class="btn sm ic burger" id="bg" aria-label="Open menu" aria-expanded="false" aria-controls="nv">☰</button></div></div></header>
 
 <main id="top">
@@ -144,22 +149,33 @@ body:has(dialog[open]){overflow:hidden}
 <div class="sub">
 <div><p class="role">Senior Software Architect · MD @ Dev Sankalp Solutions<em>Building Practical Digital Tools &amp; Frameworks</em></p></div>
 <div><p class="lede">I engineer ideas into intelligent digital products: React Native apps, IoT devices and offline-first systems that keep working in the real world.</p>
-<div class="cta"><a class="btn pri" href="#demo">Try the live demo</a><a class="btn" href="https://www.devsankalpsolutions.com/" target="_blank" rel="noopener">Dev Sankalp Solutions</a></div></div>
+<div class="cta"><a class="btn pri" href="#demo">Calculate solar savings</a><a class="btn" href="https://www.devsankalpsolutions.com/" target="_blank" rel="noopener">Dev Sankalp Solutions</a></div></div>
 </div>
 <div class="stats"><div><strong data-n="5" data-s="+">0</strong><span>years engineering</span></div><div><strong data-n="5" data-s="">0</strong><span>industries served</span></div><div><strong data-n="4" data-s="">0</strong><span>products shipped online</span></div><div><strong data-n="100" data-s="%">0</strong><span>offline-first mindset</span></div></div>
 </div></div>
 
 <section id="demo"><div class="wrap">
-<p class="kicker">How I build</p>
-<h2>Cut the signal. The app keeps working.</h2>
-<p class="intro">This is the core of my work: apps that save data locally and sync when the network returns. Go offline, add readings, then reconnect.</p>
-<div class="demo">
-<div class="pane"><h3>Mobile app · SQLite <span class="pill" id="net">Online</span></h3>
-<div class="ctrls"><button class="btn sm pri" id="add">Add solar reading</button><button class="btn sm" id="tog">Go offline</button><button class="btn sm" id="rst">Reset</button></div>
-<ul class="list" id="local" aria-live="polite"></ul><p class="empty" id="e1">No readings yet. Add one.</p></div>
-<div class="pane"><h3>Server · synced <span class="pill" id="cnt">0 records</span></h3>
-<div class="ctrls"><span class="empty" id="msg">Online: readings sync instantly.</span></div>
-<ul class="list" id="remote" aria-live="polite"></ul></div>
+<p class="kicker">From my PM-SuryaGhar work</p>
+<h2>What could rooftop solar save your home?</h2>
+<p class="intro">Slide to your monthly electricity bill. The subsidy rules come from the PM Surya Ghar scheme, the same world my solar app lives in.</p>
+<div class="demo calc">
+<div class="pane"><h3>Your home</h3>
+<p class="empty" style="margin-top:22px"><label for="bill">Monthly electricity bill</label></p>
+<div class="big" id="billv">₹2,500</div>
+<input type="range" id="bill" min="500" max="15000" step="100" value="2500" aria-label="Monthly electricity bill in rupees">
+<p class="empty" id="rec" style="margin-top:18px"></p>
+<details class="as"><summary style="font:700 15px 'DM Sans';letter-spacing:0">Change assumptions</summary>
+<label class="fld" style="margin-top:12px">Electricity price per unit (₹)<input id="rate" type="number" min="3" max="15" step="0.5" value="7"></label>
+<label class="fld">Installation cost per kW (₹)<input id="cpk" type="number" min="40000" max="150000" step="5000" value="75000"></label></details></div>
+<div class="pane"><h3>Your solar plan <span class="pill" id="kwp">3 kW</span></h3>
+<p class="empty" style="margin-top:22px">You could save about</p>
+<div class="big"><span id="sv">₹0</span><small style="font-size:.3em;letter-spacing:0"> a year</small></div>
+<div class="kp"><div><b id="ss">₹0</b><span>Government subsidy</span></div><div><b id="sn">₹0</b><span>You pay after subsidy</span></div><div><b id="sp">0 yrs</b><span>To earn it back</span></div><div><b id="sg">₹0</b><span>Saved over 25 years</span></div></div>
+<div class="tl" aria-hidden="true"><i id="t1"></i><i></i></div>
+<p class="empty" id="tx" style="margin-top:10px"></p>
+<p class="empty" id="co" style="margin-top:6px"></p>
+<p class="empty" style="margin-top:16px;font-size:13px">Estimate only: assumes about 120 units per kW each month, prices stay flat and the central subsidy of ₹30,000 per kW up to 2 kW, ₹78,000 from 3 kW. Real quotes vary by roof, state and vendor.</p>
+<div class="cta"><button class="btn sm pri" data-hire="hire">I want a tool like this for my business</button></div></div>
 </div>
 </div></section>
 
@@ -243,26 +259,26 @@ body:has(dialog[open]){overflow:hidden}
 <script>
 (function(){
 /* ====== CONFIG ====== */
-var C={to:"hpt280697@gmail.com",key:"6207b16a-0a48-4a88-bbad-8d3377923097",/* Web3Forms access key, see instructions */linkedin:"",github:"https://github.com/DevPro-154"};
+var C={to:"hpt280697@gmail.com",key:"6207b16a-0a48-4a88-bbad-8d3377923097",/* Web3Forms access key */linkedin:"",github:"https://github.com/DevPro-154"};
 /* ==================== */
 var $=function(i){return document.getElementById(i)},Q=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
 var root=document.documentElement;
 
-/* ---- offline-first demo ---- */
-var online=true,id=0,ep=0,local=[],remote=[];
-function item(ul,cls,x,tag){var li=document.createElement('li');li.className=cls;li.textContent='Reading #'+x.id+' · '+x.v+' kW';var b=document.createElement('span');b.textContent=tag;li.appendChild(b);ul.appendChild(li)}
-function draw(){var l=$('local'),r=$('remote');l.innerHTML='';r.innerHTML='';
-local.slice(-5).forEach(function(x){item(l,x.s?'s':'q',x,x.s?'synced':'queued')});
-remote.slice(-5).forEach(function(x){item(r,'s',x,'saved')});
-$('e1').style.display=local.length?'none':'block';$('cnt').textContent=remote.length+' records';
-var q=local.filter(function(x){return !x.s}).length;
-$('msg').textContent=online?'Online: readings sync instantly.':'Offline: '+q+' queued safely in SQLite.'}
-function net(){var n=$('net');n.textContent=online?'Online':'Offline';n.className='pill'+(online?'':' off');$('tog').textContent=online?'Go offline':'Reconnect'}
-function flush(){var my=ep;local.filter(function(x){return !x.s}).forEach(function(x,i){setTimeout(function(){if(!online||x.s||my!==ep)return;x.s=true;remote.push(x);draw()},i*450)})}
-$('add').onclick=function(){var x={id:++id,s:false,v:(2+Math.random()*3).toFixed(1)};local.push(x);if(online){x.s=true;remote.push(x)}draw()};
-$('tog').onclick=function(){online=!online;net();draw();if(online)flush()};
-$('rst').onclick=function(){ep++;id=0;local=[];remote=[];online=true;net();draw()};
-draw();
+/* ---- solar savings calculator ---- */
+function inr(n){return '₹'+Math.round(n).toLocaleString('en-IN')}
+function tw(el,to,f){var from=el._c||0,t0=performance.now(),id=el._t=(el._t||0)+1;el._c=to;(function st(t){if(id!==el._t)return;var k=Math.min(1,(t-t0)/450);el.textContent=f(from+(to-from)*k);if(k<1)requestAnimationFrame(st)})(t0)}
+function calc(){var bill=+$('bill').value,rate=+$('rate').value||7,cpk=+$('cpk').value||75000;
+var u=bill/rate,kw=Math.max(1,Math.min(10,Math.round(u/120))),gen=kw*120*12,used=Math.min(gen,u*12),sav=used*rate;
+var sub=kw>=3?78000:kw*30000,net=Math.max(kw*cpk-sub,0),pb=sav>0?net/sav:25,gain=sav*25-net,tons=used*0.8/1000,trees=Math.round(used*0.8/21);
+$('billv').textContent=inr(bill);$('kwp').textContent=kw+' kW';
+$('rec').textContent='That is about '+Math.round(u)+' units a month, so a '+kw+' kW rooftop system fits.';
+tw($('sv'),sav,inr);tw($('ss'),sub,inr);tw($('sn'),net,inr);tw($('sg'),Math.max(gain,0),inr);
+tw($('sp'),pb,function(v){return v.toFixed(1)+' yrs'});
+$('t1').style.width=Math.min(pb,25)/25*100+'%';
+$('tx').textContent=pb<25?'It pays for itself in about '+pb.toFixed(1)+' years. After that, roughly '+(25-pb).toFixed(0)+' years of nearly free electricity.':'At this bill the payback is long. A smaller system or a different tariff may suit better.';
+$('co').textContent='Cleaner air too: about '+tons.toFixed(1)+' tonnes of CO₂ avoided each year, like planting '+trees.toLocaleString('en-IN')+' trees.'}
+['bill','rate','cpk'].forEach(function(i){$(i).addEventListener('input',calc)});
+calc();
 
 /* ---- animated stats ---- */
 var els=Q('[data-n]');
