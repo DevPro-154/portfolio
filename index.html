@@ -243,7 +243,7 @@ body:has(dialog[open]){overflow:hidden}
 <script>
 (function(){
 /* ====== CONFIG ====== */
-var C={to:"hpt280697@gmail.com",linkedin:"",github:"https://github.com/DevPro-154"};
+var C={to:"hpt280697@gmail.com",key:"6207b16a-0a48-4a88-bbad-8d3377923097",/* Web3Forms access key, see instructions */linkedin:"",github:"https://github.com/DevPro-154"};
 /* ==================== */
 var $=function(i){return document.getElementById(i)},Q=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
 var root=document.documentElement;
@@ -304,11 +304,16 @@ if(val('nm').length<2)return err('Enter your name.','nm');
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val('em')))return err('Enter a valid email so I can reply.','em');
 if(val('ms').length<10)return err('Write a short message (at least 10 characters).','ms');
 sb.disabled=true;sb.textContent='Sending…';say('');
-fetch('https://formsubmit.co/ajax/'+C.to,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-body:JSON.stringify({name:val('nm'),email:val('em'),interest:val('ty'),message:val('ms'),_subject:'Portfolio: '+val('ty')+' from '+val('nm'),_template:'table',_captcha:'false',_honey:val('_honey')})})
-.then(function(r){return r.json().then(function(d){if(!r.ok||String(d.success)!=='true')throw (d.message||('Server replied '+r.status));return d}).catch(function(x){throw x instanceof Error||typeof x!=='string'?(location.protocol==='file:'?'Sending does not work when the page is opened from your computer. Open the live website instead.':'Network blocked the request.'):x})})
+var w=!!C.key,url=w?'https://api.web3forms.com/submit':'https://formsubmit.co/ajax/'+C.to,
+subj='Portfolio: '+val('ty')+' from '+val('nm'),
+data=w?{access_key:C.key,name:val('nm'),email:val('em'),subject:subj,interest:val('ty'),message:val('ms'),botcheck:''}:{name:val('nm'),email:val('em'),interest:val('ty'),message:val('ms'),_subject:subj,_template:'table',_captcha:'false',_honey:val('_honey')};
+fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+.then(function(r){return r.json().then(function(d){if(!r.ok||String(d.success)!=='true')throw new Error(d.message||('Server replied '+r.status));return d},function(){throw new Error('Server replied '+r.status)})})
 .then(function(){$('fb').hidden=true;$('ok').hidden=false;$('okn').textContent=val('nm')||'there';$('oke').textContent=val('em')})
-.catch(function(why){sb.disabled=false;sb.textContent='Send message';fs.className='bad';fs.textContent='Could not send: '+why+' ';var l=document.createElement('a');l.href='mailto:'+C.to+'?subject='+encodeURIComponent('Portfolio: '+val('ty')+' from '+val('nm'))+'&body='+encodeURIComponent(val('ms')+'\n\n'+val('nm')+' ('+val('em')+')');l.textContent='Email me instead';fs.appendChild(l)})};
+.catch(function(er){sb.disabled=false;sb.textContent='Send message';fs.className='bad';
+var why=er.name==='TypeError'?'the browser could not reach the email service (an ad blocker, privacy extension or network may be blocking it).':er.message;
+fs.textContent='Could not send: '+why+' You can write to '+C.to+' directly, or ';
+var l=document.createElement('a');l.href='mailto:'+C.to+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(val('ms')+'\n\n'+val('nm')+' ('+val('em')+')');l.textContent='open your email app';fs.appendChild(l);fs.appendChild(document.createTextNode('.'))})};
 [['lnk',C.linkedin],['gh',C.github]].forEach(function(p){if(p[1]){var a=$(p[0]);a.href=p[1];a.target='_blank';a.rel='noopener';a.hidden=false}});
 })();
 
